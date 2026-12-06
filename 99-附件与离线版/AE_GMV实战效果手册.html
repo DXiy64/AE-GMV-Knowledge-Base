@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE 高燃变速流（Flow &amp; Velocity）GMV 实战效果手册</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-elev: #161922;
+      --bg-card: #1c202c;
+      --bg-code: #262b3b;
+      --border: #2b3144;
+      --text: #e6e9f2;
+      --text-muted: #9aa3b8;
+      --accent: #6c8cff;
+      --accent-soft: rgba(108, 140, 255, 0.14);
+      --cyan: #38d9c0;
+      --amber: #f5b942;
+      --pink: #f46696;
+      --purple: #a78bfa;
+      --green: #4ade80;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #edf1f8;
+      --border: #dfe4ef;
+      --text: #1c2230;
+      --text-muted: #5a647a;
+      --accent: #3f63f3;
+      --accent-soft: rgba(63, 99, 243, 0.1);
+      --cyan: #0d9488;
+      --amber: #b45309;
+      --pink: #be185d;
+      --purple: #6d28d9;
+      --green: #15803d;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 15px;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1240px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 20px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2b1d68, #5b3df5);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #d8c8ff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .theme-btn {
+      width: 100%;
+      padding: 8px 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin: 14px 0 8px 8px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-list a {
+      display: block;
+      padding: 7px 10px;
+      margin-bottom: 2px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: all 0.15s;
+    }
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 40px 48px 80px;
+      max-width: 920px;
+    }
+    .hero {
+      padding: 28px 30px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(108, 140, 255, 0.14), rgba(56, 217, 192, 0.08));
+      border: 1px solid var(--border);
+      margin-bottom: 34px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    section {
+      margin-bottom: 42px;
+      scroll-margin-top: 24px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 16.5px;
+      margin: 22px 0 10px;
+      color: var(--text);
+    }
+    p { margin: 8px 0 12px; }
+    ul, ol {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 6px; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--bg-code);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+    }
+
+    /* Inline code */
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-code);
+      color: var(--accent);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 14px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      background: rgba(127, 140, 170, 0.06);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 14px;
+    }
+    .callout.tip { border-left-color: var(--cyan); background: rgba(56, 217, 192, 0.1); }
+    .callout.warn { border-left-color: var(--amber); background: rgba(245, 185, 66, 0.1); }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* AE Timeline Layer Stack */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .layer {
+      display: grid;
+      grid-template-columns: 16px 32px 175px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .layer-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    .layer-idx {
+      font-family: Consolas, monospace;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .layer-name { font-weight: 700; }
+    .layer-desc { color: var(--text-muted); }
+
+    /* SVG Graph Grid */
+    .graph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .graph-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .graph-box svg {
+      width: 100%;
+      height: 110px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .graph-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .checklist input {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+    .checklist li.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 20px;
+      }
+      .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .main { padding: 24px 18px 60px; }
+      .layer { grid-template-columns: 12px 24px 1fr; }
+      .layer-desc { grid-column: 3 / 4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">Ae</div>
+        <div>
+          <div class="brand-title">GMV 实战效果手册</div>
+          <div class="brand-sub">Flow &amp; Velocity 变速卡点流</div>
+        </div>
+      </div>
+
+      <button class="theme-btn" id="themeToggle" type="button">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">切换浅色模式</span>
+      </button>
+
+      <div class="nav-label">快速导航</div>
+      <ul class="nav-list" id="navList">
+        <li><a href="#sec-0">0. 标准时间轴分层架构</a></li>
+        <li><a href="#sec-1">一、击杀瞬间的打击感</a></li>
+        <li><a href="#sec-2">二、镜头无缝丝滑转场</a></li>
+        <li><a href="#sec-3">三、平淡片段防无聊</a></li>
+        <li><a href="#sec-4">四、画面质感与防压缩</a></li>
+        <li><a href="#sec-5">五、Twixtor &amp; RSMB 灵魂</a></li>
+        <li><a href="#sec-6">附：个人实战笔记精选</a></li>
+        <li><a href="#sec-7">快速上手 3 步练习单</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <h1>AE 高燃变速流（Flow &amp; Velocity）GMV 实战效果手册</h1>
+        <p>面向瓦罗兰特（Valorant）等 FPS 高燃卡点集锦，100% 离线可查。按“图层架构 → 四大核心环节 → 变速防鬼影”整理精确参数、帧数与曲线画法。</p>
+        <div class="tags">
+          <span class="tag">Sapphire</span>
+          <span class="tag">BCC</span>
+          <span class="tag">Twixtor</span>
+          <span class="tag">RSMB</span>
+          <span class="tag">Deep Glow</span>
+          <span class="tag">Magic Bullet Looks</span>
+          <span class="tag">Universe</span>
+        </div>
+      </div>
+
+      <!-- Section 0 -->
+      <section id="sec-0">
+        <h2><span class="sec-num">00</span>先定规矩：GMV 标准时间轴分层架构</h2>
+        <p>黑边发灰、特效互相打架、转场穿帮，90% 都是<strong>图层顺序放反了</strong>。按下面从上到下的顺序建轨道，永不踩坑：</p>
+
+        <div class="timeline">
+          <div class="layer">
+            <div class="layer-dot" style="background:#ef4444;"></div>
+            <div class="layer-idx">#1</div>
+            <div class="layer-name">最顶层 · 电影黑边</div>
+            <div class="layer-desc">纯黑纯色层（<code>Ctrl+Y</code>）+ <code>CC Jaws</code>（Height 设 0，中间掏空，永远纯黑不被调色提灰）</div>
+          </div>
+          <div class="layer">
+            <div class="layer-dot" style="background:#f59e0b;"></div>
+            <div class="layer-idx">#2</div>
+            <div class="layer-name">质感救场层（调整）</div>
+            <div class="layer-desc"><code>钝化蒙版（Unsharp Mask）</code> + <code>2%~4% 黑白细噪点</code>（救回锐度 + 防上传糊块色带）</div>
+          </div>
+          <div class="layer">
+            <div class="layer-dot" style="background:#a855f7;"></div>
+            <div class="layer-idx">#3</div>
+            <div class="layer-name">调色与氛围（调整）</div>
+            <div class="layer-desc"><code>Magic Bullet Looks</code> + 高阈值常驻 <code>Deep Glow</code></div>
+          </div>
+          <div class="layer">
+            <div class="layer-dot" style="background:#06b6d4;"></div>
+            <div class="layer-idx">#4</div>
+            <div class="layer-name">全局呼吸层（调整）</div>
+            <div class="layer-desc">极低频常驻 <code>S_Shake</code>（给画面增加手持呼吸感，去录屏死板味）</div>
+          </div>
+          <div class="layer">
+            <div class="layer-dot" style="background:#3b82f6;"></div>
+            <div class="layer-idx">#5</div>
+            <div class="layer-name">特效/转场（短调整）</div>
+            <div class="layer-desc">击杀震动、放射色散、曝光闪击、<code>S_BlurMoCurves</code>、光学补偿、单帧冲击</div>
+          </div>
+          <div class="layer">
+            <div class="layer-dot" style="background:#22c55e;"></div>
+            <div class="layer-idx">#6</div>
+            <div class="layer-name">最底层 · 游戏视频</div>
+            <div class="layer-desc">原素材 + <code>Twixtor</code> 变速 + <code>RSMB</code> 运动模糊</div>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <span class="callout-title">为什么特效/转场要放在“短调整图层”上？</span>
+          1）裁成 10~20 帧一小段，时间轴极度清爽；2）调好一套打击感后按 <code>Ctrl + D</code> 直接复制到下一个击杀点；3）不会干扰底层 <code>Twixtor</code> 算帧。
+        </div>
+      </section>
+
+      <!-- Section 1 -->
+      <section id="sec-1">
+        <h2><span class="sec-num">01</span>击杀瞬间的打击感（Impact 组合拳）</h2>
+        <p>核心原理：在<strong>击杀帧（Hit 帧）</strong>制造瞬间剧烈峰值，然后在 <strong>6~12 帧</strong>内用“先快后慢”的曲线迅速泄力回弹。</p>
+
+        <div class="card">
+          <h3>1. S_Shake（蓝宝石震动） <span class="badge">打击感主力</span></h3>
+          <p>新建调整图层，起点对齐击杀帧，长度裁成 <code>12 ~ 15 帧</code>（60fps）：</p>
+          <table>
+            <thead>
+              <tr><th>参数</th><th>建议数值</th><th>效果说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Amplitude</code>（振幅）</td><td>击杀帧 <code>0.8 ~ 1.5</code> → 第 10 帧 <code>0</code></td><td>决定震动幅度，重鼓点可拉到 <code>2.0</code></td></tr>
+              <tr><td><code>Frequency</code>（频率）</td><td>脆/炸：<code>12 ~ 20</code> ｜ 重/沉：<code>4 ~ 8</code></td><td>频率越高越像高频枪声震荡</td></tr>
+              <tr><td><code>Z Dist</code>（前后震）</td><td><code>0.1 ~ 0.25</code></td><td>加一点 Z 轴前后脉冲，比纯平面晃动立体</td></tr>
+              <tr><td><code>Tilt Shake</code>（旋转震）</td><td><code>2.0 ~ 5.0</code></td><td>轻微歪头晃动，更有冲击力</td></tr>
+              <tr><td><code>Wrap X / Y</code></td><td><strong>必选 <code>Reflect</code></strong></td><td>防止画面边缘震出黑边</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>2. S_WarpChroma（放射状色散） <span class="badge">高级 RGB 分离</span></h3>
+          <p>直接叠在同一个击杀调整图层上：</p>
+          <table>
+            <thead>
+              <tr><th>参数</th><th>建议数值</th><th>效果说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Steps</code>（步数）</td><td><code>5 ~ 10</code></td><td>数值越高，边缘彩虹色过渡越细腻</td></tr>
+              <tr><td><code>From Z Dist</code></td><td>击杀帧 <code>0.92 ~ 0.96</code> → 第 8 帧 <code>1.0</code></td><td>数值越小，向四周放射炸开的色散越强</td></tr>
+              <tr><td><code>Wrap</code></td><td><code>Reflect</code></td><td>防漏黑边</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>3. 曝光度（Exposure）+ Deep Glow 高光闪击 <span class="badge">不刺眼的爆闪</span></h3>
+          <ul>
+            <li><strong>AE 自带 <code>曝光度（Exposure）</code></strong>：击杀帧 <code>+1.2 ~ +2.0</code> → 第 6~8 帧 <code>0.0</code>（先快后慢）。只炸亮枪火、技能和击杀图标，比硬盖纯白更通透。</li>
+            <li><strong>叠加 <code>Deep Glow</code>（可选增强）</strong>：<code>Exposure</code> 击杀帧 <code>0.8 ~ 1.2</code> → 第 8 帧 <code>0.0</code>，<code>Radius</code> 设 <code>300 ~ 500</code>。</li>
+          </ul>
+          <div class="callout">
+            <span class="callout-title">一键存成自己的预设（极大提速）</span>
+            同时选中 <code>S_Shake + S_WarpChroma + Exposure</code>，点击菜单 <strong>动画 &gt; 保存动画预设</strong>，命名为 <code>My_Hit_Impact.ffx</code>，以后每次剪片直接拖到击杀点即可。
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="sec-2">
+        <h2><span class="sec-num">02</span>镜头之间的无缝丝滑转场（Flow Transitions）</h2>
+        <p>Flow 流转场口诀：<strong>“前一段结尾加速冲出去，后一段开头减速接进来”</strong>，切点那一帧速度达到最高尖峰。</p>
+
+        <div class="graph-grid">
+          <div class="graph-box">
+            <svg viewBox="0 0 260 110" fill="none">
+              <line x1="20" y1="90" x2="240" y2="90" stroke="#475569" stroke-width="1.5"/>
+              <path d="M 24 20 C 35 88, 95 90, 236 90" stroke="#38d9c0" stroke-width="3" fill="none"/>
+              <circle cx="24" cy="20" r="4.5" fill="#38d9c0"/>
+              <circle cx="236" cy="90" r="4.5" fill="#38d9c0"/>
+              <text x="34" y="25" fill="#9aa3b8" font-size="11">击杀帧（瞬间峰值）</text>
+              <text x="150" y="80" fill="#9aa3b8" font-size="11">平滑落地</text>
+            </svg>
+            <div class="graph-caption"><strong>击杀打击感曲线（速度图表）</strong>：先快后慢</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 260 110" fill="none">
+              <line x1="20" y1="90" x2="240" y2="90" stroke="#475569" stroke-width="1.5"/>
+              <line x1="130" y1="12" x2="130" y2="96" stroke="#f46696" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M 24 90 C 100 90, 122 86, 130 18" stroke="#6c8cff" stroke-width="3" fill="none"/>
+              <path d="M 130 18 C 138 86, 160 90, 236 90" stroke="#a78bfa" stroke-width="3" fill="none"/>
+              <circle cx="130" cy="18" r="4.5" fill="#f46696"/>
+              <text x="138" y="24" fill="#f46696" font-size="11">切点（速度尖峰）</text>
+            </svg>
+            <div class="graph-caption"><strong>无缝转场曲线（速度图表）</strong>：先慢后快 + 先快后慢</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1. S_BlurMoCurves（全能动态曲线转场） <span class="badge">Flow 核心</span></h3>
+          <p>集成推拉缩放、平移、旋转、运动模糊与镜像防黑边。务必设置 <code>Wrap X / Y = Reflect</code> 并勾选 <code>Motion Blur</code>。</p>
+          <ol>
+            <li><strong>推近（Zoom In）标准做法</strong>：
+              <ul>
+                <li>前段（切点前 12 帧 → 切点）：<code>Z Dist</code> 从 <code>1.0</code> → <code>0.45</code>，曲线拉成<strong>先慢后快</strong>。</li>
+                <li>后段（切点 → 切点后 12 帧）：<code>Z Dist</code> 从 <code>1.8</code> → <code>1.0</code>，曲线拉成<strong>先快后慢</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>拉远（Zoom Out）</strong>：把数值反过来即可（前段 <code>1.0 → 1.8</code>，后段 <code>0.45 → 1.0</code>）。</li>
+            <li><strong>左右甩镜（Slide）</strong>：改用 <code>Shift X</code>（前段 <code>0 → -0.5</code>，后段 <code>0.5 → 0</code>），顺手给 <code>Rotate</code> 加 <code>0° → 15°</code> 和 <code>-15° → 0°</code> 的微旋转，丝滑度翻倍。</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>2. 光学补偿（Optics Compensation） <span class="badge">鱼眼吸入感</span></h3>
+          <p>AE 自带（<code>效果 &gt; 扭曲 &gt; 光学补偿</code>），叠在 <code>S_BlurMoCurves</code> 上瞬间出立体拉扯感：</p>
+          <ul>
+            <li><strong>必须勾选 <code>反转镜头扭曲（Reverse Lens Distortion）</code></strong>（不勾是往外鼓，勾了才是往里吸）。</li>
+            <li>切点前 10 帧：<code>视场（FOV）= 0</code> → 切点当帧：<code>85 ~ 120</code> → 切点后 10 帧：<code>0</code>。</li>
+            <li>速度曲线在切点处汇成尖峰。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="sec-3">
+        <h2><span class="sec-num">03</span>平淡片段的“不无聊”处理（跑图 / 切枪 / 蓄力）</h2>
+
+        <div class="card">
+          <h3>1. 全局常驻低频 S_Shake（手持呼吸感）</h3>
+          <p>加在贯穿全片的调整图层上：<code>Amplitude: 0.05 ~ 0.12</code>，<code>Frequency: 0.8 ~ 1.5</code>，<code>Wrap: Reflect</code>。肉眼不会晕，但瞬间去掉录屏的死板感。</p>
+        </div>
+
+        <div class="card">
+          <h3>2. BCC Lens Blur / 蒙版抽焦（视觉引导）</h3>
+          <ul>
+            <li><strong>抽焦呼吸</strong>：开枪或切枪前，给 <code>Iris Scale</code> 打 <code>15 → 0</code>（15~20 帧，先快后慢），配合枪械拉栓声瞬间聚焦。</li>
+            <li><strong>四周虚化保准星</strong>：用椭圆工具绕准星画大圆，蒙版模式选 <code>相减（Subtract）</code>，羽化拉到 <code>200 ~ 350</code>，加轻微 <code>BCC Lens Blur</code>（<code>6 ~ 10</code>），做出电影浅景深。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. S_Flicker 蓄力微闪（Build-up 紧张感）</h3>
+          <p>副歌高潮前 1~2 秒蓄力段：<code>Amplitude</code> 从 <code>0</code> 慢慢拉到 <code>0.15 ~ 0.25</code>（<code>Frequency: 15 ~ 25</code>），同时画面缓慢推进（<code>Scale: 100% → 106%</code>），到击杀炸点一瞬间切断释放。</p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="sec-4">
+        <h2><span class="sec-num">04</span>画面质感与氛围（电影感 CC 与防压缩）</h2>
+
+        <div class="card">
+          <h3>1. Magic Bullet Looks 克制调色组合</h3>
+          <p>按从左到右只放 4 个核心模块，干净不发脏：</p>
+          <ol>
+            <li><code>Curves</code>：微拉柔和 S 型曲线，提通透度。</li>
+            <li><code>HSL / Colorista</code>：压低杂乱环境色（土黄/灰墙），突出主色调。</li>
+            <li><code>Diffusion / Halation</code>：强度 <code>15% ~ 30%</code>，给高光加极淡电影柔光/红晕，去游戏塑料感。</li>
+            <li><code>Vignette</code>：轻微压暗四周，聚焦准星。</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>2. 高阈值常驻 Deep Glow（只亮技能不糊图）</h3>
+          <p><code>Threshold（阈值）: 0.75 ~ 0.85</code> ｜ <code>Exposure: 0.2 ~ 0.4</code> ｜ <code>Radius: 150 ~ 300</code>。过滤掉普通墙面，只让瓦罗兰特技能、枪皮特效和霓虹发光。</p>
+        </div>
+
+        <div class="card">
+          <h3>3. 钝化蒙版（Unsharp Mask）+ 细噪点（防糊神器）</h3>
+          <ul>
+            <li><strong><code>钝化蒙版</code></strong>（<code>数量 30 ~ 50</code>，<code>半径 1.0 ~ 1.5</code>）：放在调色层之上，救回 <code>Twixtor + RSMB</code> 带来的画面发软。</li>
+            <li><strong><code>噪点（Noise）</code></strong>（<code>2% ~ 4%</code>，<strong>取消勾选</strong>彩色噪点）：上传 B 站/抖音时能有效欺骗压缩编码器，大幅减少暗部色带和马赛克。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="sec-5">
+        <h2><span class="sec-num">05</span>加餐：Twixtor 不鬼影 &amp; RSMB 丝滑参数</h2>
+
+        <div class="card">
+          <h3>1. 经典卡点变速节奏（Velocity）</h3>
+          <ul>
+            <li><strong>击杀前 10~15 帧</strong>：猛加速到 <code>250% ~ 400%</code>，拉满冲刺速度感；</li>
+            <li><strong>击杀瞬间（Hit 帧）</strong>：急刹进慢动作 <code>15% ~ 35%</code>，爽看击杀反馈与枪皮特效；</li>
+            <li><strong>持续半拍后</strong>：平滑回 <code>100%</code> 或直接拉高到 <code>300%</code> 衔接 <code>S_BlurMoCurves</code> 转场。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. Twixtor 减少鬼影/撕裂的 4 个关键点</h3>
+          <ol>
+            <li>源素材尽量 <strong>60fps 以上</strong>录制（120/240fps 录屏慢放几乎零鬼影）。</li>
+            <li><code>Frame Interp</code> 改选 <strong><code>Motion Weighted Blend</code></strong>。</li>
+            <li><code>Image Prep</code> 改选 <strong><code>Contrast/Edge Enhance</code></strong>。</li>
+            <li>60fps 素材尽量别慢到 <code>10%</code> 以下；快速甩镜若仍有轻微鬼影，正好用击杀瞬间的<strong>单帧冲击 / 震动 / 曝光闪击</strong>盖在鬼影帧上完美遮瑕。</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>3. RSMB（运动模糊）参数</h3>
+          <p>放在 <code>Twixtor</code> <strong>之后</strong>：<code>Blur Amount: 0.3 ~ 0.5</code>（快节奏 FPS 推荐 <code>0.35</code>），<code>Sensitivity: 60 ~ 70</code>。</p>
+        </div>
+      </section>
+
+      <!-- Section 6: User's own notes integrated -->
+      <section id="sec-6">
+        <h2><span class="sec-num">附</span>个人实战笔记精选（已校对优化）</h2>
+        <div class="card">
+          <ul>
+            <li><strong>定向模糊开头双脉冲震动</strong>：模糊长度按 <code>0 → 25 → 20 → 长回落（前几帧的一倍）→ 0</code> 放两段，会产生轻微余震感。<em>（避坑：AE 自带定向模糊记得先垫动态拼贴勾镜像边缘，或直接用 <code>BCC Directional Blur</code>）</em>。</li>
+            <li><strong>单帧提速冲击组合</strong>：<code>S_Mosaic</code> 马赛克单帧 + <code>最小/最大（Minimax，半径 35 左右，仅水平）</code> 单帧 + 纯白单帧（可改 <code>Add/Screen</code> 降不透明度更柔和；60fps 工程可给 1~2 帧防压缩吃帧）。</li>
+            <li><strong>残影（Echo）</strong>：做切枪/甩狙拖尾极帅；防过曝把运算符改为 <code>最大（Maximum）</code>、<code>屏幕（Screen）</code> 或 <code>合成在前</code>；预览卡顿建议剪完最后再开。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 7: Interactive Checklist -->
+      <section id="sec-7">
+        <h2><span class="sec-num">练</span>快速上手 3 步练习单（点击可打勾保存）</h2>
+        <div class="callout warn">
+          <span class="callout-title">新手避坑提醒</span>
+          千万不要一次把所有效果全糊到一个镜头上（画面会脏）。挑一段你自己的 2 连杀素材，先跑通下面 3 步，Flow 流 GMV 就成型 80% 了：
+        </div>
+        <ul class="checklist" id="practiceList">
+          <li data-id="step1"><input type="checkbox" /><span><strong>第一步（卡点变速）</strong>：用 <code>Twixtor</code> 把两个击杀点的“快（300%）→ 急刹慢（25%）→ 快”卡准音乐鼓点，加 <code>RSMB (0.35)</code>。</span></li>
+          <li data-id="step2"><input type="checkbox" /><span><strong>第二步（击杀冲击）</strong>：在两个击杀点盖上 <code>S_Shake + S_WarpChroma + Exposure</code> 短调整图层，调好后存成 <code>.ffx</code> 预设。</span></li>
+          <li data-id="step3"><input type="checkbox" /><span><strong>第三步（丝滑转场）</strong>：在两段素材切点处接上 <code>S_BlurMoCurves + 光学补偿</code>，并在顶层铺好调色层与黑边层。</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Theme toggle with localStorage
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const text = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        icon.textContent = '🌙';
+        text.textContent = '切换深色模式';
+      } else {
+        icon.textContent = '☀️';
+        text.textContent = '切换浅色模式';
+      }
+      try { localStorage.setItem('ae_gmv_theme', theme); } catch (e) {}
+    }
+
+    try {
+      const saved = localStorage.getItem('ae_gmv_theme');
+      if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (e) {}
+
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Checklist persistence
+    const items = document.querySelectorAll('#practiceList li');
+    items.forEach(li => {
+      const id = 'ae_gmv_' + li.dataset.id;
+      const cb = li.querySelector('input');
+      try {
+        if (localStorage.getItem(id) === '1') {
+          cb.checked = true;
+          li.classList.add('done');
+        }
+      } catch (e) {}
+
+      li.addEventListener('click', (e) => {
+        if (e.target !== cb) cb.checked = !cb.checked;
+        li.classList.toggle('done', cb.checked);
+        try { localStorage.setItem(id, cb.checked ? '1' : '0'); } catch (err) {}
+      });
+    });
+
+    // Highlight active nav link on scroll
+    const navLinks = document.querySelectorAll('#navList a');
+    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href')));
+    window.addEventListener('scroll', () => {
+      let current = sections[0];
+      for (const sec of sections) {
+        if (sec && sec.getBoundingClientRect().top <= 120) current = sec;
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

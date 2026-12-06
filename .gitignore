@@ -1,0 +1,7 @@
+# Ignore Obsidian local session workspace state while keeping core settings
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+Thumbs.db
+.DS_Store
